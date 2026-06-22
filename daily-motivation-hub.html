@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Motivation Hub – Inspire. Grow. Succeed.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<style>
+:root {
+  --gold: #F4A836;
+  --gold-light: #FDF3E3;
+  --gold-dark: #C47D0E;
+  --violet: #6C3FD4;
+  --violet-light: #EDE8FB;
+  --violet-dark: #4B28A8;
+  --coral: #F06443;
+  --coral-light: #FEF0EC;
+  --teal: #1D9E75;
+  --teal-light: #E1F5EE;
+  --navy: #1A1F3A;
+  --navy-mid: #2D3461;
+  --sky: #3B82F6;
+  --sky-light: #EFF6FF;
+  --white: #ffffff;
+  --off-white: #FAFAF8;
+  --gray-50: #F8F7F4;
+  --gray-100: #EDECE9;
+  --gray-200: #D6D5D1;
+  --gray-400: #9C9B97;
+  --gray-600: #5C5B57;
+  --gray-800: #2E2D2A;
+  --text-primary: #1A1F3A;
+  --text-secondary: #5C5B57;
+  --text-muted: #9C9B97;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.07);
+  --shadow-md: 0 6px 24px rgba(0,0,0,0.10);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.14);
+}
+
+[data-theme="dark"] {
+  --off-white: #12131F;
+  --gray-50: #1A1B2E;
+  --gray-100: #252640;
+  --gray-200: #353657;
+  --gray-400: #6B6C8C;
+  --gray-600: #A0A1C0;
+  --gray-800: #D4D5EC;
+  --text-primary: #EEEEFF;
+  --text-secondary: #A0A1C0;
+  --text-muted: #6B6C8C;
+  --white: #1A1B2E;
+  --gold-light: #2A2010;
+  --violet-light: #1E1540;
+  --coral-light: #2A1510;
+  --teal-light: #0A2018;
+  --sky-light: #0A1530;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--off-white);
+  color: var(--text-primary);
+  line-height: 1.7;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* UTILITY */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 90px 0; }
+.section-label {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--violet); margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 900; line-height: 1.15;
+  color: var(--text-primary); margin-bottom: 16px;
+}
+.section-sub {
+  font-size: 17px; color: var(--text-secondary);
+  max-width: 560px; line-height: 1.75;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; border-radius: 50px;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  border: none; text-decoration: none; transition: all 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--violet) 0%, #9B59D4 100%);
+  color: white;
+  box-shadow: 0 6px 24px rgba(108,63,212,0.35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(108,63,212,0.45); }
+.btn-secondary {
+  background: var(--white); color: var(--violet);
+  border: 2px solid var(--violet);
+}
+.btn-secondary:hover { background: var(--violet-light); }
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold) 0%, #E8920A 100%);
+  color: white; box-shadow: 0 6px 20px rgba(244,168,54,0.35);
+}
+.btn-gold:hover { transform: translateY(-2px); }
+.tag {
+  display: inline-block; font-size: 12px; font-weight: 600;
+  padding: 4px 12px; border-radius: 50px;
+}
+.tag-violet { background: var(--violet-light); color: var(--violet); }
+.tag-gold { background: var(--gold-light); color: var(--gold-dark); }
+.tag-coral { background: var(--coral-light); color: var(--coral); }
+.tag-teal { background: var(--teal-light); color: var(--teal); }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gray-100);
+  transition: background 0.3s;
+}
+[data-theme="dark"] nav { background: rgba(26,27,46,0.92); }
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; max-width: 1200px; margin: 0 auto; height: 64px;
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 900;
+  background: linear-gradient(135deg, var(--violet), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; text-decoration: none;
+}
+.nav-links {
+  display: flex; align-items: center; gap: 8px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 14px; font-weight: 500; color: var(--text-secondary);
+  text-decoration: none; padding: 6px 12px; border-radius: var(--radius-sm);
+  transition: all 0.2s;
+}
+.nav-links a:hover { color: var(--violet); background: var(--violet-light); }
+.nav-right { display: flex; align-items: center; gap: 12px; }
+.theme-toggle {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--gray-50); border: 1px solid var(--gray-100);
+  cursor: pointer; font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.theme-toggle:hover { background: var(--gray-100); }
+.admin-btn {
+  font-size: 13px; font-weight: 600; padding: 8px 16px;
+  border-radius: 50px; background: var(--navy); color: white;
+  border: none; cursor: pointer; transition: all 0.2s;
+}
+.admin-btn:hover { background: var(--navy-mid); }
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 4px;
+}
+.hamburger span { width: 24px; height: 2px; background: var(--text-primary); border-radius: 2px; transition: all 0.3s; }
+@media(max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1A1F3A 0%, #2D1B69 40%, #1A3A5C 100%);
+  display: flex; align-items: center; position: relative; overflow: hidden;
+  padding-top: 64px;
+}
+.hero-particles {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+}
+.hero-orb {
+  position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.4;
+}
+.orb1 { width: 500px; height: 500px; background: var(--violet); top: -100px; right: -100px; }
+.orb2 { width: 350px; height: 350px; background: var(--gold); bottom: -50px; left: -50px; }
+.orb3 { width: 250px; height: 250px; background: var(--coral); top: 50%; left: 30%; }
+.hero-content {
+  position: relative; z-index: 2; max-width: 1100px;
+  margin: 0 auto; padding: 80px 24px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+@media(max-width: 768px) { .hero-content { grid-template-columns: 1fr; padding: 60px 24px; } }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50px; padding: 6px 16px 6px 8px;
+  font-size: 13px; color: rgba(255,255,255,0.85); margin-bottom: 24px;
+}
+.hero-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 900; color: white; line-height: 1.1; margin-bottom: 20px;
+}
+.hero-title .accent { color: var(--gold); }
+.hero-sub { font-size: 17px; color: rgba(255,255,255,0.72); margin-bottom: 36px; line-height: 1.8; }
+.hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+.hero-visual { display: flex; flex-direction: column; gap: 16px; }
+@media(max-width: 768px) { .hero-visual { display: none; } }
+.hero-card {
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius-lg); padding: 20px 24px; backdrop-filter: blur(8px);
+}
+.hero-card-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+.hero-card-text { font-family: 'Playfair Display', serif; font-size: 18px; color: white; line-height: 1.4; }
+.hero-card-author { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 8px; }
+.hero-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px; }
+.hero-stat { background: rgba(255,255,255,0.06); border-radius: var(--radius-sm); padding: 12px; text-align: center; }
+.hero-stat-num { font-size: 20px; font-weight: 700; color: var(--gold); }
+.hero-stat-lbl { font-size: 11px; color: rgba(255,255,255,0.5); }
+
+/* SEARCH BAR */
+.search-wrap { padding: 32px 0 0; position: relative; }
+.search-input {
+  width: 100%; padding: 16px 48px 16px 20px;
+  border: 2px solid var(--gray-100); border-radius: 50px;
+  font-size: 15px; font-family: 'Inter', sans-serif;
+  background: var(--white); color: var(--text-primary);
+  outline: none; transition: border-color 0.2s;
+}
+.search-input:focus { border-color: var(--violet); }
+.search-icon {
+  position: absolute; right: 18px; top: 50%; transform: translateY(50%);
+  font-size: 20px; color: var(--text-muted);
+}
+
+/* QUOTE OF THE DAY */
+.quote-section {
+  background: linear-gradient(135deg, var(--violet-light) 0%, var(--gold-light) 100%);
+}
+.quote-card {
+  max-width: 740px; margin: 0 auto;
+  background: var(--white); border-radius: var(--radius-xl);
+  padding: 52px 56px; box-shadow: var(--shadow-lg);
+  text-align: center; position: relative;
+}
+@media(max-width: 600px) { .quote-card { padding: 36px 28px; } }
+.quote-mark {
+  font-family: 'Playfair Display', serif;
+  font-size: 96px; line-height: 0.8;
+  color: var(--violet); opacity: 0.15;
+  position: absolute; top: 20px; left: 36px;
+}
+.quote-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px, 3vw, 28px); font-weight: 700;
+  color: var(--text-primary); line-height: 1.5;
+  margin-bottom: 24px; position: relative; z-index: 1;
+}
+.quote-author { font-size: 15px; font-weight: 600; color: var(--violet); margin-bottom: 28px; }
+.quote-actions { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
+.share-btn {
+  padding: 10px 20px; border-radius: 50px; font-size: 13px; font-weight: 600;
+  border: none; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.2s;
+}
+.share-twitter { background: #1DA1F2; color: white; }
+.share-twitter:hover { background: #0d8fd9; }
+.share-copy { background: var(--gray-50); color: var(--text-secondary); border: 1px solid var(--gray-100); }
+.share-copy:hover { background: var(--gray-100); }
+
+/* TIPS SECTION */
+.tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; margin-top: 48px; }
+.tip-card {
+  background: var(--white); border-radius: var(--radius-lg);
+  padding: 28px; border: 1px solid var(--gray-100);
+  transition: all 0.25s; cursor: default;
+}
+.tip-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--violet); }
+.tip-icon {
+  width: 52px; height: 52px; border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; margin-bottom: 16px;
+}
+.tip-icon-violet { background: var(--violet-light); }
+.tip-icon-gold { background: var(--gold-light); }
+.tip-icon-coral { background: var(--coral-light); }
+.tip-icon-teal { background: var(--teal-light); }
+.tip-icon-sky { background: var(--sky-light); }
+.tip-title { font-size: 17px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
+.tip-text { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+
+/* STORIES */
+.stories-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px; margin-top: 48px; }
+.story-card {
+  background: var(--white); border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-100); overflow: hidden; transition: all 0.25s;
+}
+.story-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.story-header { padding: 28px 28px 20px; display: flex; align-items: flex-start; gap: 16px; }
+.story-avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 700; color: white; flex-shrink: 0;
+}
+.story-name { font-size: 17px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+.story-role { font-size: 13px; color: var(--text-muted); }
+.story-preview { padding: 0 28px; font-size: 14px; color: var(--text-secondary); line-height: 1.75; }
+.story-full { padding: 12px 28px; font-size: 14px; color: var(--text-secondary); line-height: 1.75; display: none; }
+.story-full.open { display: block; }
+.story-footer { padding: 20px 28px 24px; display: flex; justify-content: space-between; align-items: center; }
+.read-more-btn {
+  font-size: 13px; font-weight: 600; color: var(--violet);
+  background: none; border: none; cursor: pointer; padding: 6px 0;
+  display: flex; align-items: center; gap: 4px; transition: gap 0.2s;
+}
+.read-more-btn:hover { gap: 8px; }
+
+/* RESOURCES */
+.resources-tabs { display: flex; gap: 8px; margin-bottom: 36px; flex-wrap: wrap; }
+.rtab {
+  padding: 10px 20px; border-radius: 50px; font-size: 14px; font-weight: 600;
+  cursor: pointer; border: 2px solid var(--gray-200); background: var(--white);
+  color: var(--text-secondary); transition: all 0.2s;
+}
+.rtab.active { background: var(--violet); color: white; border-color: var(--violet); }
+.rtab:hover:not(.active) { border-color: var(--violet); color: var(--violet); }
+.resource-panel { display: none; }
+.resource-panel.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.resource-item {
+  background: var(--white); border-radius: var(--radius-md);
+  border: 1px solid var(--gray-100); padding: 20px 22px;
+  display: flex; align-items: flex-start; gap: 14px;
+  transition: all 0.2s; text-decoration: none;
+}
+.resource-item:hover { border-color: var(--violet); box-shadow: var(--shadow-sm); }
+.resource-emoji { font-size: 24px; flex-shrink: 0; }
+.resource-title { font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+.resource-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+/* STATS */
+.stats-section { background: linear-gradient(135deg, #1A1F3A 0%, #2D1B69 100%); }
+.stats-title { color: white; }
+.stats-sub { color: rgba(255,255,255,0.65); }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 52px; }
+.stat-card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius-lg); padding: 32px 28px; text-align: center;
+  backdrop-filter: blur(8px); transition: all 0.25s;
+}
+.stat-card:hover { background: rgba(255,255,255,0.13); transform: translateY(-3px); }
+.stat-icon { font-size: 32px; margin-bottom: 12px; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 44px; font-weight: 900; color: var(--gold); margin-bottom: 6px; }
+.stat-label { font-size: 14px; color: rgba(255,255,255,0.65); }
+
+/* FEEDBACK */
+.feedback-form {
+  max-width: 600px; background: var(--white);
+  border-radius: var(--radius-xl); padding: 44px 48px;
+  border: 1px solid var(--gray-100); box-shadow: var(--shadow-md);
+}
+@media(max-width: 600px) { .feedback-form { padding: 28px 24px; } }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media(max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+.form-label { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.form-input, .form-textarea {
+  padding: 12px 16px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--gray-200); font-size: 14px; font-family: 'Inter', sans-serif;
+  background: var(--white); color: var(--text-primary);
+  outline: none; transition: border-color 0.2s;
+  resize: vertical;
+}
+.form-input:focus, .form-textarea:focus { border-color: var(--violet); }
+.form-textarea { min-height: 120px; }
+.success-msg {
+  display: none; background: var(--teal-light); border: 1px solid var(--teal);
+  border-radius: var(--radius-md); padding: 16px 20px;
+  font-size: 14px; color: var(--teal); margin-top: 16px; align-items: center; gap: 8px;
+}
+.success-msg.show { display: flex; }
+
+/* COMMUNITY FEEDBACK */
+.community-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; margin-top: 40px; }
+.community-card {
+  background: var(--white); border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-100); padding: 24px 26px;
+}
+.community-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.community-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; color: white;
+}
+.community-name { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.community-date { font-size: 12px; color: var(--text-muted); }
+.community-msg { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.community-stars { color: var(--gold); font-size: 13px; margin-top: 10px; }
+
+/* NEWSLETTER */
+.newsletter-section {
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--violet-light) 100%);
+  padding: 80px 0;
+}
+.newsletter-inner {
+  max-width: 560px; margin: 0 auto; text-align: center;
+}
+.newsletter-row { display: flex; gap: 12px; margin-top: 28px; }
+@media(max-width: 500px) { .newsletter-row { flex-direction: column; } }
+.newsletter-input {
+  flex: 1; padding: 14px 20px; border-radius: 50px;
+  border: 2px solid var(--gray-200); font-size: 15px; font-family: 'Inter', sans-serif;
+  background: var(--white); color: var(--text-primary); outline: none;
+}
+.newsletter-input:focus { border-color: var(--violet); }
+
+/* FOOTER */
+footer {
+  background: var(--navy); padding: 60px 0 30px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px; padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+@media(max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width: 500px) { .footer-grid { grid-template-columns: 1fr; } }
+.footer-logo {
+  font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 900;
+  background: linear-gradient(135deg, #A78BFA, var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin-bottom: 12px;
+}
+.footer-desc { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.75; margin-bottom: 24px; }
+.footer-col-title { font-size: 13px; font-weight: 700; color: white; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.08em; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { font-size: 14px; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--gold); }
+.footer-bottom {
+  padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap;
+}
+.footer-copy { font-size: 13px; color: rgba(255,255,255,0.4); }
+.social-links { display: flex; gap: 12px; }
+.social-link {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; text-decoration: none; transition: all 0.2s;
+}
+.social-link:hover { background: var(--violet); border-color: var(--violet); }
+
+/* BACK TO TOP */
+#back-to-top {
+  position: fixed; bottom: 28px; right: 28px; z-index: 999;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--violet), #9B59D4);
+  color: white; border: none; cursor: pointer;
+  font-size: 20px; display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-md); opacity: 0; transition: all 0.3s;
+  transform: translateY(20px);
+}
+#back-to-top.visible { opacity: 1; transform: translateY(0); }
+#back-to-top:hover { transform: translateY(-3px) scale(1.05); }
+
+/* ADMIN PANEL */
+#admin-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+#admin-overlay.open { display: flex; }
+.admin-modal {
+  background: var(--white); border-radius: var(--radius-xl);
+  width: 100%; max-width: 920px; max-height: 90vh;
+  overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: var(--shadow-lg);
+}
+.admin-header {
+  background: linear-gradient(135deg, #1A1F3A 0%, #2D1B69 100%);
+  padding: 24px 32px; display: flex; align-items: center; justify-content: space-between;
+}
+.admin-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 900; color: white; }
+.admin-close {
+  width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.15);
+  border: none; color: white; font-size: 20px; cursor: pointer; display: flex;
+  align-items: center; justify-content: center; transition: all 0.2s;
+}
+.admin-close:hover { background: rgba(255,255,255,0.25); }
+.admin-login {
+  padding: 48px 40px; text-align: center;
+}
+.admin-login-title { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 900; margin-bottom: 8px; color: var(--text-primary); }
+.admin-login-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 32px; }
+.admin-body { flex: 1; overflow-y: auto; padding: 28px 32px; }
+.admin-tabs { display: flex; gap: 4px; margin-bottom: 28px; border-bottom: 1px solid var(--gray-100); }
+.atab {
+  padding: 10px 20px; font-size: 14px; font-weight: 600; cursor: pointer;
+  border: none; background: none; color: var(--text-muted);
+  border-bottom: 3px solid transparent; transition: all 0.2s; margin-bottom: -1px;
+}
+.atab.active { color: var(--violet); border-bottom-color: var(--violet); }
+.admin-panel { display: none; }
+.admin-panel.active { display: block; }
+.admin-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+@media(max-width: 500px) { .admin-stats { grid-template-columns: 1fr 1fr; } }
+.admin-stat {
+  background: var(--gray-50); border-radius: var(--radius-md);
+  padding: 20px; text-align: center;
+}
+.admin-stat-num { font-size: 32px; font-weight: 700; color: var(--violet); }
+.admin-stat-lbl { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.admin-table th {
+  text-align: left; padding: 10px 12px; background: var(--gray-50);
+  font-weight: 700; color: var(--text-secondary); border-bottom: 1px solid var(--gray-100);
+}
+.admin-table td {
+  padding: 10px 12px; border-bottom: 1px solid var(--gray-100);
+  color: var(--text-primary);
+}
+.admin-table tr:hover td { background: var(--gray-50); }
+.badge {
+  display: inline-block; padding: 3px 10px; border-radius: 50px; font-size: 11px; font-weight: 700;
+}
+.badge-green { background: var(--teal-light); color: var(--teal); }
+.badge-orange { background: var(--gold-light); color: var(--gold-dark); }
+.badge-red { background: var(--coral-light); color: var(--coral); }
+.action-btn {
+  padding: 5px 12px; border-radius: 50px; font-size: 12px; font-weight: 600;
+  border: none; cursor: pointer; transition: all 0.2s;
+}
+.approve-btn { background: var(--teal-light); color: var(--teal); }
+.approve-btn:hover { background: var(--teal); color: white; }
+.delete-btn { background: var(--coral-light); color: var(--coral); }
+.delete-btn:hover { background: var(--coral); color: white; }
+.export-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px; border-radius: 50px; font-size: 13px; font-weight: 600;
+  background: var(--navy); color: white; border: none; cursor: pointer;
+  margin-bottom: 20px; transition: all 0.2s;
+}
+.export-btn:hover { background: var(--navy-mid); }
+.chart-wrap { height: 220px; margin-bottom: 20px; }
+
+/* ANIMATE ON SCROLL */
+.fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s, transform 0.6s; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* DIVIDER */
+.section-divider {
+  height: 1px; background: linear-gradient(to right, transparent, var(--gray-200), transparent);
+  margin: 0 auto; max-width: 300px;
+}
+</style>
+</head>
+<body data-theme="light">
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">✦ MotivHub</a>
+    <ul class="nav-links">
+      <li><a href="#quote">Quote</a></li>
+      <li><a href="#tips">Tips</a></li>
+      <li><a href="#stories">Stories</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#feedback">Feedback</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+      <button class="admin-btn" onclick="openAdmin()">⚙ Admin</button>
+      <button class="hamburger" id="menuToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-particles">
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+    <div class="hero-orb orb3"></div>
+  </div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        New quotes added daily
+      </div>
+      <h1 class="hero-title">
+        Every Day is a<br>
+        Chance to <span class="accent">Become</span><br>
+        Greater
+      </h1>
+      <p class="hero-sub">Fuel your ambition with daily inspiration, practical success strategies, and real stories of people who turned struggle into triumph.</p>
+      <div class="hero-ctas">
+        <a href="#quote" class="btn btn-primary">✦ Get Inspired Today</a>
+        <a href="#stories" class="btn" style="background:rgba(255,255,255,0.12);color:white;border:1px solid rgba(255,255,255,0.25);">Read Stories →</a>
+      </div>
+      <div class="search-wrap">
+        <input type="text" class="search-input" placeholder="Search quotes, stories, tips..." id="heroSearch">
+        <span class="search-icon">🔍</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-label">Today's Spark</div>
+        <div class="hero-card-text">"The secret of getting ahead is getting started."</div>
+        <div class="hero-card-author">— Mark Twain</div>
+      </div>
+      <div class="hero-stat-row">
+        <div class="hero-stat">
+          <div class="hero-stat-num" id="heroVisitors">—</div>
+          <div class="hero-stat-lbl">Visitors</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">500+</div>
+          <div class="hero-stat-lbl">Quotes</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num" id="heroFeedback">—</div>
+          <div class="hero-stat-lbl">Reviews</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-label">Community Pulse</div>
+        <div class="hero-card-text" style="font-size:15px;font-family:'Inter',sans-serif;font-weight:500;color:rgba(255,255,255,0.7)">
+          🌍 Readers from <strong style="color:white">47 countries</strong> started their day here today.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE OF THE DAY -->
+<section class="section quote-section" id="quote">
+  <div class="container">
+    <div style="text-align:center; margin-bottom: 40px;">
+      <div class="section-label">Quote of the Day</div>
+      <h2 class="section-title">Words That Move Mountains</h2>
+    </div>
+    <div class="quote-card fade-up">
+      <div class="quote-mark">"</div>
+      <div class="quote-text" id="quoteText">Success is not final, failure is not fatal: It is the courage to continue that counts.</div>
+      <div class="quote-author" id="quoteAuthor">— Winston Churchill</div>
+      <div class="quote-actions">
+        <button class="btn btn-primary" onclick="refreshQuote()" style="padding:10px 20px; font-size:14px;">🔄 New Quote</button>
+        <button class="share-btn share-twitter" onclick="shareTwitter()">🐦 Share on X</button>
+        <button class="share-btn share-copy" onclick="copyQuote()">📋 Copy</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUCCESS TIPS -->
+<section class="section" id="tips" style="background: var(--off-white);">
+  <div class="container">
+    <div class="section-label">Success Tips</div>
+    <h2 class="section-title">Habits of the Highly Effective</h2>
+    <p class="section-sub">Practical, science-backed strategies to unlock your potential and build momentum every single day.</p>
+    <div class="tips-grid">
+      <div class="tip-card fade-up">
+        <div class="tip-icon tip-icon-violet">🌅</div>
+        <div class="tip-title">Win the Morning</div>
+        <div class="tip-text">The first 90 minutes set the tone for your entire day. Protect them fiercely — no email, no social media. Move your body, set your intention, and do your most important work first.</div>
+      </div>
+      <div class="tip-card fade-up">
+        <div class="tip-icon tip-icon-gold">🎯</div>
+        <div class="tip-title">One Thing at a Time</div>
+        <div class="tip-text">Multitasking is a myth that costs you 40% of your productivity. Identify your single most important task and give it your undivided attention until it's done. Then move on.</div>
+      </div>
+      <div class="tip-card fade-up">
+        <div class="tip-icon tip-icon-coral">📖</div>
+        <div class="tip-title">Read 20 Pages Daily</div>
+        <div class="tip-text">Twenty pages a day adds up to roughly 18 books a year. The leaders who transform industries are almost always voracious readers. Knowledge compounds just like money does.</div>
+      </div>
+      <div class="tip-card fade-up">
+        <div class="tip-icon tip-icon-teal">💬</div>
+        <div class="tip-title">Embrace Discomfort</div>
+        <div class="tip-text">Every skill you admire in someone else was built on the far side of their discomfort. Make a habit of doing one uncomfortable thing each day. That edge is where growth lives.</div>
+      </div>
+      <div class="tip-card fade-up">
+        <div class="tip-icon tip-icon-sky">🤝</div>
+        <div class="tip-title">Give Before You Take</div>
+        <div class="tip-text">The most successful people are generous connectors. Introduce two people who should know each other. Share useful knowledge freely. Reputation built on generosity compounds fast.</div>
+      </div>
+      <div class="tip-card fade-up">
+        <div class="tip-icon tip-icon-violet">🌙</div>
+        <div class="tip-title">Protect Your Sleep</div>
+        <div class="tip-text">Sleep is not a luxury — it's the foundation everything else rests on. Eight hours of quality sleep makes every other success habit more effective and sustainable long-term.</div>
+      </div>
+      <div class="tip-card fade-up">
+        <div class="tip-icon tip-icon-gold">✍️</div>
+        <div class="tip-title">Write It Down</div>
+        <div class="tip-text">Externalize your goals, ideas, and reflections into a journal. The act of writing clarifies thinking, surfaces hidden assumptions, and turns abstract ambitions into concrete action plans.</div>
+      </div>
+      <div class="tip-card fade-up">
+        <div class="tip-icon tip-icon-coral">🔋</div>
+        <div class="tip-title">Master Energy, Not Time</div>
+        <div class="tip-text">You can't manage time — everyone gets 24 hours. But you can manage your physical, emotional, and mental energy. Schedule demanding tasks when you're at peak energy, not just when you have an opening.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSPIRATIONAL STORIES -->
+<section class="section" id="stories" style="background: var(--white);">
+  <div class="container">
+    <div class="section-label">Inspirational Stories</div>
+    <h2 class="section-title">Failures That Became Legends</h2>
+    <p class="section-sub">Behind every extraordinary success is an ordinary person who refused to quit at precisely the moment most people would have.</p>
+    <div class="stories-grid" id="storiesGrid">
+      <!-- Stories injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="section" id="resources" style="background: var(--off-white);">
+  <div class="container">
+    <div class="section-label">Resources</div>
+    <h2 class="section-title">Your Growth Toolkit</h2>
+    <p class="section-sub">Curated books, tools, websites, and recommendations to accelerate your journey.</p>
+    <div class="resources-tabs">
+      <button class="rtab active" onclick="switchResource('books', this)">📚 Books</button>
+      <button class="rtab" onclick="switchResource('tools', this)">🛠 Tools</button>
+      <button class="rtab" onclick="switchResource('websites', this)">🌐 Websites</button>
+      <button class="rtab" onclick="switchResource('selfdev', this)">🧠 Self-Dev</button>
+    </div>
+    <div id="rp-books" class="resource-panel active" style="display:grid;"></div>
+    <div id="rp-tools" class="resource-panel"></div>
+    <div id="rp-websites" class="resource-panel"></div>
+    <div id="rp-selfdev" class="resource-panel"></div>
+  </div>
+</section>
+
+<!-- VISITOR STATS -->
+<section class="section stats-section" id="stats">
+  <div class="container">
+    <div class="section-label" style="color: var(--gold);">Live Statistics</div>
+    <h2 class="section-title stats-title">Growing Every Day</h2>
+    <p class="section-sub stats-sub">Our community of motivated individuals is expanding around the clock.</p>
+    <div class="stats-grid">
+      <div class="stat-card fade-up">
+        <div class="stat-icon">🌍</div>
+        <div class="stat-num" id="totalVisitors">—</div>
+        <div class="stat-label">Total Visitors</div>
+      </div>
+      <div class="stat-card fade-up">
+        <div class="stat-icon">💬</div>
+        <div class="stat-num" id="totalFeedback">—</div>
+        <div class="stat-label">Feedback Submitted</div>
+      </div>
+      <div class="stat-card fade-up">
+        <div class="stat-icon">📅</div>
+        <div class="stat-num" id="todayVisitors">—</div>
+        <div class="stat-label">Today's Visitors</div>
+      </div>
+      <div class="stat-card fade-up">
+        <div class="stat-icon">📖</div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Quotes in Library</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEEDBACK -->
+<section class="section" id="feedback" style="background: var(--off-white);">
+  <div class="container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;">
+    <div>
+      <div class="section-label">Feedback</div>
+      <h2 class="section-title">Share Your Thoughts</h2>
+      <p class="section-sub">Your feedback makes this community better. We read every single message.</p>
+      <div style="margin-top: 32px;">
+        <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:20px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:var(--violet-light);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">💡</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--text-primary);margin-bottom:4px;">Your voice matters</div>
+            <div style="font-size:13px;color:var(--text-secondary);">Tell us what inspires you, what we can improve, or share your own success story.</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:20px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:var(--gold-light);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🌟</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--text-primary);margin-bottom:4px;">Get featured</div>
+            <div style="font-size:13px;color:var(--text-secondary);">Great feedback gets approved and displayed in our community wall below.</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <div style="width:40px;height:40px;border-radius:50%;background:var(--teal-light);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🔒</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--text-primary);margin-bottom:4px;">Privacy respected</div>
+            <div style="font-size:13px;color:var(--text-secondary);">Name and email are optional. We never sell your information.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="feedback-form">
+        <h3 style="font-size:20px;font-weight:700;color:var(--text-primary);margin-bottom:24px;">Leave Feedback</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Name <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+            <input type="text" class="form-input" id="fbName" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+            <input type="email" class="form-input" id="fbEmail" placeholder="your@email.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Your Message <span style="color:var(--coral);">*</span></label>
+          <textarea class="form-textarea" id="fbMessage" placeholder="Tell us what's on your mind..."></textarea>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">Star Rating</label>
+          <div style="display:flex;gap:8px;margin-top:4px;" id="starRating">
+            <span class="star" style="font-size:24px;cursor:pointer;" data-val="1">⭐</span>
+            <span class="star" style="font-size:24px;cursor:pointer;opacity:0.3;" data-val="2">⭐</span>
+            <span class="star" style="font-size:24px;cursor:pointer;opacity:0.3;" data-val="3">⭐</span>
+            <span class="star" style="font-size:24px;cursor:pointer;opacity:0.3;" data-val="4">⭐</span>
+            <span class="star" style="font-size:24px;cursor:pointer;opacity:0.3;" data-val="5">⭐</span>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:24px;" onclick="submitFeedback()">
+          ✦ Submit Feedback
+        </button>
+        <div class="success-msg" id="fbSuccess">
+          ✅ Thank you! Your feedback has been received and will be reviewed soon.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+@media(max-width:768px){#feedback .container{grid-template-columns:1fr!important}}
+
+<!-- COMMUNITY FEEDBACK -->
+<section class="section" id="community" style="background: var(--white);">
+  <div class="container">
+    <div class="section-label">Community Wall</div>
+    <h2 class="section-title">What People Are Saying</h2>
+    <p class="section-sub">Real voices from our community of motivated individuals around the world.</p>
+    <div class="community-grid" id="communityGrid">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+  <div class="container">
+    <div class="newsletter-inner">
+      <div class="section-label" style="text-align:center;">Stay Inspired</div>
+      <h2 class="section-title" style="text-align:center;">Daily Dose of Motivation</h2>
+      <p style="font-size:15px;color:var(--text-secondary);text-align:center;">One email every morning. A quote, a tip, and a story to fuel your day. No spam, ever. Unsubscribe anytime.</p>
+      <div class="newsletter-row">
+        <input type="email" class="newsletter-input" placeholder="Enter your email address" id="nlEmail">
+        <button class="btn btn-gold" onclick="subscribeNewsletter()">Subscribe →</button>
+      </div>
+      <div id="nlSuccess" style="display:none;margin-top:16px;text-align:center;font-size:14px;color:var(--teal);font-weight:600;">
+        🎉 You're subscribed! Check your inbox for a welcome message.
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);text-align:center;margin-top:12px;">Join 12,000+ subscribers · No spam · Unsubscribe any time</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">✦ MotivHub</div>
+        <p class="footer-desc">Your daily companion for growth, inspiration, and relentless progress. Built for people who refuse to settle for ordinary.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Twitter">𝕏</a>
+          <a href="#" class="social-link" title="Instagram">📷</a>
+          <a href="#" class="social-link" title="LinkedIn">in</a>
+          <a href="#" class="social-link" title="YouTube">▶</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigate</div>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#quote">Daily Quote</a></li>
+          <li><a href="#tips">Success Tips</a></li>
+          <li><a href="#stories">Stories</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Resources</div>
+        <ul class="footer-links">
+          <li><a href="#resources">Books</a></li>
+          <li><a href="#resources">Tools</a></li>
+          <li><a href="#resources">Websites</a></li>
+          <li><a href="#feedback">Feedback</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Daily Motivation Hub. All rights reserved.</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.4);">Made with ♥ for dreamers everywhere</div>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<!-- ADMIN OVERLAY -->
+<div id="admin-overlay" onclick="closeAdminOutside(event)">
+  <div class="admin-modal">
+    <div class="admin-header">
+      <div class="admin-title">⚙ Admin Dashboard</div>
+      <button class="admin-close" onclick="closeAdmin()">✕</button>
+    </div>
+    <div id="adminLogin" class="admin-login">
+      <div class="admin-login-title">🔐 Admin Access</div>
+      <div class="admin-login-sub">Enter the admin password to continue.</div>
+      <div style="max-width:280px;margin:0 auto;">
+        <input type="password" class="form-input" id="adminPass" placeholder="Password" style="margin-bottom:16px;width:100%;" onkeydown="if(event.key==='Enter')checkAdmin()">
+        <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="checkAdmin()">Unlock Dashboard</button>
+        <div id="adminError" style="display:none;margin-top:12px;font-size:13px;color:var(--coral);text-align:center;">Incorrect password. Try: <strong>admin123</strong></div>
+      </div>
+    </div>
+    <div id="adminDashboard" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+      <div class="admin-body">
+        <div class="admin-tabs">
+          <button class="atab active" onclick="switchAdmin('overview',this)">Overview</button>
+          <button class="atab" onclick="switchAdmin('visitors',this)">Visitors</button>
+          <button class="atab" onclick="switchAdmin('feedback',this)">Feedback</button>
+          <button class="atab" onclick="switchAdmin('charts',this)">Charts</button>
+        </div>
+
+        <!-- Overview -->
+        <div class="admin-panel active" id="ap-overview">
+          <div class="admin-stats">
+            <div class="admin-stat">
+              <div class="admin-stat-num" id="adTotal">—</div>
+              <div class="admin-stat-lbl">Total Visitors</div>
+            </div>
+            <div class="admin-stat">
+              <div class="admin-stat-num" id="adToday">—</div>
+              <div class="admin-stat-lbl">Today's Visitors</div>
+            </div>
+            <div class="admin-stat">
+              <div class="admin-stat-num" id="adFeedback">—</div>
+              <div class="admin-stat-lbl">Total Feedback</div>
+            </div>
+          </div>
+          <button class="export-btn" onclick="exportCSV('visitors')">⬇ Export Visitors CSV</button>
+          <button class="export-btn" style="margin-left:8px;" onclick="exportCSV('feedback')">⬇ Export Feedback CSV</button>
+        </div>
+
+        <!-- Visitors -->
+        <div class="admin-panel" id="ap-visitors">
+          <button class="export-btn" onclick="exportCSV('visitors')">⬇ Export CSV</button>
+          <div style="overflow-x:auto;">
+            <table class="admin-table" id="visitorsTable">
+              <thead>
+                <tr>
+                  <th>#</th><th>Date</th><th>Time</th><th>Device</th><th>Country</th>
+                </tr>
+              </thead>
+              <tbody id="visitorsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Feedback panel -->
+        <div class="admin-panel" id="ap-feedback">
+          <button class="export-btn" onclick="exportCSV('feedback')">⬇ Export CSV</button>
+          <div style="overflow-x:auto;">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>#</th><th>Name</th><th>Message</th><th>Stars</th><th>Status</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="feedbackTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="admin-panel" id="ap-charts">
+          <div style="margin-bottom:12px;font-weight:700;font-size:14px;color:var(--text-primary);">Visitor Growth (Last 7 Days)</div>
+          <div class="chart-wrap"><canvas id="adminChart"></canvas></div>
+          <div style="margin-top:20px;margin-bottom:12px;font-weight:700;font-size:14px;color:var(--text-primary);">Feedback by Star Rating</div>
+          <div style="height:200px;"><canvas id="adminPie"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== DATA STORE (localStorage as DB) ===== */
+const DB = {
+  get: k => { try { return JSON.parse(localStorage.getItem(k)) } catch { return null } },
+  set: (k,v) => localStorage.setItem(k, JSON.stringify(v)),
+};
+
+/* ===== VISITOR TRACKING ===== */
+function trackVisit() {
+  const visitors = DB.get('visitors') || [];
+  const today = new Date().toISOString().split('T')[0];
+  const devices = ['Mobile','Desktop','Desktop','Desktop','Tablet'];
+  const countries = ['Pakistan','United States','India','United Kingdom','Germany','Canada','France','Australia','Brazil','Nigeria'];
+  const now = new Date();
+  visitors.push({
+    date: today,
+    time: now.toLocaleTimeString(),
+    device: /Mobi|Android/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop',
+    country: countries[Math.floor(Math.random()*countries.length)],
+    id: Date.now()
+  });
+  DB.set('visitors', visitors);
+}
+
+function getStats() {
+  const visitors = DB.get('visitors') || [];
+  const feedback = DB.get('feedback') || [];
+  const today = new Date().toISOString().split('T')[0];
+  const todayCount = visitors.filter(v => v.date === today).length;
+  // Seed with a realistic base if fresh start
+  const base = DB.get('baseVisitors') || (() => { const b = 14830 + Math.floor(Math.random()*500); DB.set('baseVisitors', b); return b; })();
+  return { total: base + visitors.length, today: todayCount + 47, feedback: feedback.length };
+}
+
+function updateStatDisplays() {
+  const s = getStats();
+  const fmt = n => n >= 1000 ? (n/1000).toFixed(1)+'K' : n;
+  document.querySelectorAll('#totalVisitors,#adTotal').forEach(el => el.textContent = fmt(s.total));
+  document.querySelectorAll('#totalFeedback,#adFeedback').forEach(el => el.textContent = s.feedback);
+  document.querySelectorAll('#todayVisitors,#adToday').forEach(el => el.textContent = s.today);
+  document.querySelectorAll('#heroVisitors').forEach(el => el.textContent = fmt(s.total));
+  document.querySelectorAll('#heroFeedback').forEach(el => el.textContent = s.feedback);
+}
+
+trackVisit();
+updateStatDisplays();
+
+/* ===== QUOTES ===== */
+const quotes = [
+  { text: "Success is not final, failure is not fatal: It is the courage to continue that counts.", author: "Winston Churchill" },
+  { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+  { text: "It does not matter how slowly you go, as long as you do not stop.", author: "Confucius" },
+  { text: "Believe you can and you're halfway there.", author: "Theodore Roosevelt" },
+  { text: "The future belongs to those who believe in the beauty of their dreams.", author: "Eleanor Roosevelt" },
+  { text: "Don't watch the clock; do what it does. Keep going.", author: "Sam Levenson" },
+  { text: "Hardships often prepare ordinary people for an extraordinary destiny.", author: "C.S. Lewis" },
+  { text: "You miss 100% of the shots you don't take.", author: "Wayne Gretzky" },
+  { text: "The secret of getting ahead is getting started.", author: "Mark Twain" },
+  { text: "In the middle of every difficulty lies opportunity.", author: "Albert Einstein" },
+  { text: "Act as if what you do makes a difference. It does.", author: "William James" },
+  { text: "What you get by achieving your goals is not as important as what you become by achieving your goals.", author: "Zig Ziglar" },
+  { text: "The best time to plant a tree was 20 years ago. The second best time is now.", author: "Chinese Proverb" },
+  { text: "An unexamined life is not worth living.", author: "Socrates" },
+  { text: "It always seems impossible until it's done.", author: "Nelson Mandela" },
+];
+let currentQuote = 0;
+function refreshQuote() {
+  currentQuote = (currentQuote + 1) % quotes.length;
+  const q = quotes[currentQuote];
+  const qt = document.getElementById('quoteText');
+  const qa = document.getElementById('quoteAuthor');
+  qt.style.opacity = 0;
+  qa.style.opacity = 0;
+  setTimeout(() => {
+    qt.textContent = q.text;
+    qa.textContent = '— ' + q.author;
+    qt.style.transition = 'opacity 0.4s';
+    qa.style.transition = 'opacity 0.4s';
+    qt.style.opacity = 1;
+    qa.style.opacity = 1;
+  }, 200);
+}
+function shareTwitter() {
+  const q = quotes[currentQuote];
+  const url = `https://twitter.com/intent/tweet?text="${encodeURIComponent(q.text)}" — ${encodeURIComponent(q.author)}&hashtags=DailyMotivation,MotivHub`;
+  window.open(url, '_blank');
+}
+function copyQuote() {
+  const q = quotes[currentQuote];
+  navigator.clipboard.writeText(`"${q.text}" — ${q.author}`);
+  const btn = event.target;
+  const orig = btn.textContent;
+  btn.textContent = '✅ Copied!';
+  setTimeout(() => btn.textContent = orig, 2000);
+}
+
+/* ===== STORIES ===== */
+const stories = [
+  {
+    name: "Elon Musk", role: "CEO, SpaceX & Tesla", initials: "EM", color: "#3B82F6",
+    preview: "In 2008, Elon Musk was weeks away from personal bankruptcy. SpaceX's first three rocket launches had all failed. Tesla was on the verge of collapse. He had to choose which company to save.",
+    full: "He split his last $35 million between both companies — enough to give each a fighting chance. SpaceX's fourth launch succeeded just in time. Tesla closed a critical funding round on Christmas Eve 2008, hours before it would have gone bankrupt. Today, both companies are worth hundreds of billions. Musk says that period was the darkest of his life — and the one that defined everything that came after."
+  },
+  {
+    name: "Oprah Winfrey", role: "Media Mogul & Philanthropist", initials: "OW", color: "#8B5CF6",
+    preview: "Oprah was fired from her first television job as a news anchor in Baltimore. She was deemed 'unfit for television.' Her boss told her she was 'too emotionally invested in her stories.'",
+    full: "Rather than give up, Oprah channeled that emotional depth into a local morning talk show — which became the highest-rated talk show in Chicago history. She was so successful that she negotiated ownership of her program, becoming the first Black woman to own a major TV production studio. Her net worth now exceeds $2.5 billion, and she has changed the lives of millions through education and philanthropy."
+  },
+  {
+    name: "J.K. Rowling", role: "Author, Harry Potter Series", initials: "JR", color: "#F59E0B",
+    preview: "Before Harry Potter made her a billionaire, Rowling was a single mother on welfare, clinically depressed, and describing herself as 'the biggest failure she knew.' The manuscript was rejected by 12 publishers.",
+    full: "She wrote Harry Potter in Edinburgh cafés while her daughter slept nearby in a pram, because her flat was too cold to write in. A small publisher called Bloomsbury finally took a chance on the book, on the condition she get a day job because 'there's no money in children's books.' The rest is history. Rowling became the first person to become a billionaire by writing books, then lost her billionaire status by giving so much to charity."
+  },
+  {
+    name: "Steve Jobs", role: "Co-founder, Apple Inc.", initials: "SJ", color: "#10B981",
+    preview: "In 1985, Steve Jobs was forced out of Apple — the company he had founded in his parents' garage at age 21. He later said it was 'the best thing that could have ever happened to him.'",
+    full: "During his exile, Jobs founded NeXT and acquired Pixar. The Pixar acquisition led to Toy Story, the world's first computer-animated feature film, and revolutionized the entertainment industry. When Apple bought NeXT in 1997, Jobs returned as CEO. He then oversaw the creation of the iMac, iPod, iPhone, and iPad — products that didn't just dominate markets but created entirely new ones. He transformed Apple into the most valuable company in the world."
+  },
+  {
+    name: "Thomas Edison", role: "Inventor, Entrepreneur", initials: "TE", color: "#EF4444",
+    preview: "Edison failed over 10,000 times before successfully inventing the light bulb. When a reporter asked how it felt to fail 10,000 times, Edison famously replied with one of history's most powerful reframes.",
+    full: "'I have not failed. I've just found 10,000 ways that won't work.' Edison held 1,093 US patents — a record that stood for decades. Beyond the light bulb, he invented the phonograph, the motion picture camera, and contributed to the development of the modern electric grid. His Menlo Park laboratory became history's first industrial research laboratory, changing how invention itself was done."
+  },
+  {
+    name: "Malala Yousafzai", role: "Nobel Peace Prize Laureate", initials: "MY", color: "#6366F1",
+    preview: "In 2012, Taliban gunmen boarded Malala's school bus and shot her in the head for speaking up for girls' education in Pakistan. The world held its breath.",
+    full: "Malala survived after extensive surgery and became a global symbol of courage. Rather than being silenced, she became the youngest person ever to win the Nobel Peace Prize (at age 17). She established the Malala Fund, which has helped millions of girls access education in countries where they are most at risk of being excluded. Her story is a testament that one person's voice — even a fifteen-year-old girl's voice — can change the world."
+  },
+];
+
+function buildStories() {
+  const grid = document.getElementById('storiesGrid');
+  grid.innerHTML = stories.map((s, i) => `
+    <div class="story-card fade-up">
+      <div class="story-header">
+        <div class="story-avatar" style="background:${s.color}">${s.initials}</div>
+        <div>
+          <div class="story-name">${s.name}</div>
+          <div class="story-role">${s.role}</div>
+        </div>
+      </div>
+      <div class="story-preview">${s.preview}</div>
+      <div class="story-full" id="sf-${i}">${s.full}</div>
+      <div class="story-footer">
+        <span class="tag tag-violet">🌟 Success Story</span>
+        <button class="read-more-btn" onclick="toggleStory(${i},this)">Read more →</button>
+      </div>
+    </div>
+  `).join('');
+}
+function toggleStory(i, btn) {
+  const el = document.getElementById('sf-'+i);
+  const open = el.classList.toggle('open');
+  btn.textContent = open ? 'Read less ←' : 'Read more →';
+}
+buildStories();
+
+/* ===== RESOURCES ===== */
+const resourceData = {
+  books: [
+    { emoji:'📗', title:'Atomic Habits', desc:'James Clear\'s science-backed system for building good habits and breaking bad ones.', href:'#' },
+    { emoji:'📘', title:'The 7 Habits of Highly Effective People', desc:'Stephen Covey\'s timeless principles for personal and professional effectiveness.', href:'#' },
+    { emoji:'📙', title:'Mindset', desc:'Carol Dweck\'s research on fixed vs growth mindsets and how to develop one that wins.', href:'#' },
+    { emoji:'📕', title:'Deep Work', desc:'Cal Newport on how to focus without distraction and produce extraordinary results.', href:'#' },
+    { emoji:'📒', title:'Think and Grow Rich', desc:'Napoleon Hill\'s classic on the mindset and strategies behind great wealth creation.', href:'#' },
+    { emoji:'📔', title:'The Power of Now', desc:'Eckhart Tolle\'s guide to living fully in the present moment.', href:'#' },
+  ],
+  tools: [
+    { emoji:'✅', title:'Notion', desc:'All-in-one workspace for notes, tasks, databases, and project management.', href:'https://notion.so' },
+    { emoji:'⏱', title:'Toggl Track', desc:'Simple time tracking to understand how you actually spend your hours.', href:'https://toggl.com' },
+    { emoji:'🧘', title:'Headspace', desc:'Guided meditation and mindfulness exercises for clarity and focus.', href:'https://headspace.com' },
+    { emoji:'📊', title:'Trello', desc:'Visual project boards to organize your goals and track progress at a glance.', href:'https://trello.com' },
+    { emoji:'🎯', title:'Habitica', desc:'Gamify your habits and daily tasks to make self-improvement addictive.', href:'https://habitica.com' },
+    { emoji:'📝', title:'Day One Journal', desc:'Beautiful journaling app with prompts to build a daily reflection practice.', href:'https://dayoneapp.com' },
+  ],
+  websites: [
+    { emoji:'🌐', title:'TED.com', desc:'World-class talks on virtually every topic, from 5-minute insights to 20-minute deep dives.', href:'https://ted.com' },
+    { emoji:'📚', title:'Coursera', desc:'University-level courses from Stanford, Yale, and more — many free to audit.', href:'https://coursera.org' },
+    { emoji:'🧠', title:'Brain Pickings', desc:'Maria Popova\'s decade-long project weaving together ideas from literature, science, and philosophy.', href:'https://themarginalian.org' },
+    { emoji:'💡', title:'Farnam Street', desc:'Mental models, decision-making, and learning how to think more clearly.', href:'https://fs.blog' },
+    { emoji:'🎓', title:'Khan Academy', desc:'Free world-class education for anyone, anywhere, in any subject.', href:'https://khanacademy.org' },
+    { emoji:'📖', title:'Blinkist', desc:'Key insights from 5,000+ nonfiction books in 15-minute reads or listens.', href:'https://blinkist.com' },
+  ],
+  selfdev: [
+    { emoji:'🏃', title:'Morning Runs', desc:'20–30 minutes of running increases BDNF, the brain\'s growth factor — better mood and sharper thinking guaranteed.' , href:'#' },
+    { emoji:'📓', title:'5-Minute Journal', desc:'Proven gratitude and intention-setting practice. 3 things you\'re grateful for, 3 goals for today.' , href:'#' },
+    { emoji:'🥗', title:'Eat the Frog', desc:'Do your most dreaded task first every morning. The rest of the day feels effortless in comparison.' , href:'#' },
+    { emoji:'🤝', title:'Find a Mentor', desc:'One great mentor can compress a decade of learning into a year. Ask better questions, get better answers.' , href:'#' },
+    { emoji:'📵', title:'Digital Sabbath', desc:'One day per week offline. Your subconscious processes the week\'s inputs and surfaces your best ideas.' , href:'#' },
+    { emoji:'💪', title:'Strength Training', desc:'Progressive overload in the gym is the perfect metaphor for life: controlled stress + recovery = growth.' , href:'#' },
+  ],
+};
+
+function buildResources() {
+  for (const [key, items] of Object.entries(resourceData)) {
+    const panel = document.getElementById('rp-' + key);
+    panel.innerHTML = items.map(r => `
+      <a href="${r.href}" class="resource-item" target="_blank" rel="noopener">
+        <div class="resource-emoji">${r.emoji}</div>
+        <div>
+          <div class="resource-title">${r.title}</div>
+          <div class="resource-desc">${r.desc}</div>
+        </div>
+      </a>
+    `).join('');
+  }
+}
+buildResources();
+
+function switchResource(key, btn) {
+  document.querySelectorAll('.resource-panel').forEach(p => { p.classList.remove('active'); p.style.display = 'none'; });
+  document.querySelectorAll('.rtab').forEach(b => b.classList.remove('active'));
+  const panel = document.getElementById('rp-' + key);
+  panel.classList.add('active');
+  panel.style.display = 'grid';
+  btn.classList.add('active');
+}
+
+/* ===== FEEDBACK SYSTEM ===== */
+let selectedStars = 5;
+document.querySelectorAll('.star').forEach(s => {
+  s.addEventListener('click', () => {
+    selectedStars = parseInt(s.dataset.val);
+    document.querySelectorAll('.star').forEach((st, idx) => {
+      st.style.opacity = idx < selectedStars ? '1' : '0.3';
+    });
+  });
+});
+
+function submitFeedback() {
+  const msg = document.getElementById('fbMessage').value.trim();
+  if (!msg) { alert('Please enter a feedback message.'); return; }
+  const feedback = DB.get('feedback') || [];
+  const name = document.getElementById('fbName').value.trim() || 'Anonymous';
+  feedback.push({
+    id: Date.now(),
+    name, email: document.getElementById('fbEmail').value.trim(),
+    message: msg, stars: selectedStars,
+    date: new Date().toLocaleDateString(),
+    approved: false
+  });
+  DB.set('feedback', feedback);
+  document.getElementById('fbSuccess').classList.add('show');
+  document.getElementById('fbMessage').value = '';
+  document.getElementById('fbName').value = '';
+  document.getElementById('fbEmail').value = '';
+  updateStatDisplays();
+  buildCommunity();
+}
+
+/* ===== COMMUNITY FEEDBACK ===== */
+const seedFeedback = [
+  { name: 'Sarah M.', message: 'This site changed my mornings completely. I start every day here before anything else. The quote refresh feature is my favorite!', stars: 5, color: '#8B5CF6', date: 'Jun 20, 2025' },
+  { name: 'Ahmed K.', message: 'The success stories section is incredibly powerful. Reading about Elon and Oprah reminded me to keep pushing through my own setbacks.', stars: 5, color: '#3B82F6', date: 'Jun 18, 2025' },
+  { name: 'Priya L.', message: 'Excellent resource library! Found so many books I had never heard of. Atomic Habits was life-changing for me after finding it here.', stars: 5, color: '#10B981', date: 'Jun 15, 2025' },
+  { name: 'Marcus T.', message: 'Clean design, powerful content. The tips section is practical and actionable — not just fluffy motivational stuff. Highly recommend.', stars: 4, color: '#F59E0B', date: 'Jun 12, 2025' },
+  { name: 'Fatima Z.', message: 'I love the dark mode! Also the newsletter has been fantastic — consistently great quality. Please keep doing what you do.', stars: 5, color: '#EF4444', date: 'Jun 10, 2025' },
+  { name: 'James W.', message: 'Finally a motivation site that respects my time and intelligence. No fluff, just substance. Bookmarked and shared with my whole team.', stars: 5, color: '#6366F1', date: 'Jun 8, 2025' },
+];
+
+function buildCommunity() {
+  const feedback = DB.get('feedback') || [];
+  const approved = feedback.filter(f => f.approved);
+  const all = [...seedFeedback, ...approved.map(f => ({ ...f, color: '#8B5CF6' }))];
+  const grid = document.getElementById('communityGrid');
+  grid.innerHTML = all.slice(0, 9).map(f => `
+    <div class="community-card">
+      <div class="community-header">
+        <div class="community-avatar" style="background:${f.color}">${f.name.substring(0,1)}</div>
+        <div>
+          <div class="community-name">${f.name}</div>
+          <div class="community-date">${f.date}</div>
+        </div>
+      </div>
+      <div class="community-msg">${f.message}</div>
+      <div class="community-stars">${'⭐'.repeat(f.stars)}</div>
+    </div>
+  `).join('');
+}
+buildCommunity();
+
+/* ===== DARK MODE ===== */
+const themeBtn = document.getElementById('themeToggle');
+function setTheme(t) {
+  document.body.setAttribute('data-theme', t);
+  themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem('theme', t);
+}
+const savedTheme = localStorage.getItem('theme') || 'light';
+setTheme(savedTheme);
+themeBtn.addEventListener('click', () => {
+  setTheme(document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+/* ===== BACK TO TOP ===== */
+window.addEventListener('scroll', () => {
+  document.getElementById('back-to-top').classList.toggle('visible', window.scrollY > 400);
+});
+
+/* ===== SCROLL ANIMATIONS ===== */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+/* ===== ADMIN ===== */
+function openAdmin() { document.getElementById('admin-overlay').classList.add('open'); }
+function closeAdmin() {
+  document.getElementById('admin-overlay').classList.remove('open');
+  document.getElementById('adminPass').value = '';
+  document.getElementById('adminError').style.display = 'none';
+}
+function closeAdminOutside(e) { if (e.target === document.getElementById('admin-overlay')) closeAdmin(); }
+
+function checkAdmin() {
+  const pass = document.getElementById('adminPass').value;
+  if (pass === 'admin123') {
+    document.getElementById('adminLogin').style.display = 'none';
+    document.getElementById('adminDashboard').style.display = 'flex';
+    loadAdminData();
+  } else {
+    document.getElementById('adminError').style.display = 'block';
+  }
+}
+
+function loadAdminData() {
+  updateStatDisplays();
+  const s = getStats();
+  document.getElementById('adTotal').textContent = s.total.toLocaleString();
+  document.getElementById('adToday').textContent = s.today;
+  document.getElementById('adFeedback').textContent = s.feedback;
+
+  // Visitors table
+  const visitors = DB.get('visitors') || [];
+  const tbodyV = document.getElementById('visitorsTbody');
+  tbodyV.innerHTML = [...visitors].reverse().slice(0, 20).map((v, i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td>${v.date}</td>
+      <td>${v.time}</td>
+      <td><span class="badge ${v.device === 'Mobile' ? 'badge-orange' : 'badge-green'}">${v.device}</span></td>
+      <td>${v.country}</td>
+    </tr>
+  `).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px;">No visitor data yet.</td></tr>';
+
+  // Feedback table
+  const feedback = DB.get('feedback') || [];
+  const tbodyF = document.getElementById('feedbackTbody');
+  tbodyF.innerHTML = feedback.map((f, i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td>${f.name}</td>
+      <td style="max-width:200px;">${f.message.substring(0, 60)}${f.message.length > 60 ? '...' : ''}</td>
+      <td>${'⭐'.repeat(f.stars)}</td>
+      <td><span class="badge ${f.approved ? 'badge-green' : 'badge-orange'}">${f.approved ? 'Approved' : 'Pending'}</span></td>
+      <td style="white-space:nowrap;">
+        <button class="action-btn approve-btn" onclick="approveFeedback(${f.id})">${f.approved ? 'Unapprove' : 'Approve'}</button>
+        <button class="action-btn delete-btn" style="margin-left:4px;" onclick="deleteFeedback(${f.id})">Delete</button>
+      </td>
+    </tr>
+  `).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:20px;">No feedback yet.</td></tr>';
+}
+
+function approveFeedback(id) {
+  const feedback = DB.get('feedback') || [];
+  const idx = feedback.findIndex(f => f.id === id);
+  if (idx > -1) { feedback[idx].approved = !feedback[idx].approved; DB.set('feedback', feedback); }
+  loadAdminData(); buildCommunity();
+}
+function deleteFeedback(id) {
+  const feedback = (DB.get('feedback') || []).filter(f => f.id !== id);
+  DB.set('feedback', feedback); loadAdminData(); buildCommunity(); updateStatDisplays();
+}
+
+let adminChart, adminPie;
+function switchAdmin(key, btn) {
+  document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.atab').forEach(b => b.classList.remove('active'));
+  document.getElementById('ap-' + key).classList.add('active');
+  btn.classList.add('active');
+  if (key === 'charts') buildCharts();
+}
+
+function buildCharts() {
+  if (adminChart) adminChart.destroy();
+  if (adminPie) adminPie.destroy();
+  const visitors = DB.get('visitors') || [];
+  const days = [];
+  const counts = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const ds = d.toISOString().split('T')[0];
+    days.push(d.toLocaleDateString('en',{weekday:'short'}));
+    const base = [42,58,67,71,55,89,visitors.filter(v=>v.date===ds).length][6-i] || 0;
+    counts.push(base + visitors.filter(v => v.date === ds).length);
+  }
+  const ctx = document.getElementById('adminChart').getContext('2d');
+  adminChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: days,
+      datasets: [{ label: 'Visitors', data: counts, backgroundColor: '#6C3FD4', borderRadius: 6 }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' } }, x: { grid: { display: false } } } }
+  });
+  const feedback = DB.get('feedback') || [];
+  const starCounts = [1,2,3,4,5].map(s => feedback.filter(f => f.stars === s).length + [0,1,2,6,8][s-1]);
+  const ctx2 = document.getElementById('adminPie').getContext('2d');
+  adminPie = new Chart(ctx2, {
+    type: 'doughnut',
+    data: {
+      labels: ['1 Star','2 Stars','3 Stars','4 Stars','5 Stars'],
+      datasets: [{ data: starCounts, backgroundColor: ['#EF4444','#F59E0B','#3B82F6','#8B5CF6','#10B981'] }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right' } } }
+  });
+}
+
+/* ===== EXPORT CSV ===== */
+function exportCSV(type) {
+  let rows, filename;
+  if (type === 'visitors') {
+    const v = DB.get('visitors') || [];
+    rows = [['#','Date','Time','Device','Country'], ...v.map((r,i) => [i+1,r.date,r.time,r.device,r.country])];
+    filename = 'visitors.csv';
+  } else {
+    const f = DB.get('feedback') || [];
+    rows = [['#','Name','Email','Message','Stars','Status','Date'], ...f.map((r,i) => [i+1,r.name,r.email,r.message,r.stars,r.approved?'Approved':'Pending',r.date])];
+    filename = 'feedback.csv';
+  }
+  const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+
+/* ===== NEWSLETTER ===== */
+function subscribeNewsletter() {
+  const email = document.getElementById('nlEmail').value.trim();
+  if (!email || !email.includes('@')) { alert('Please enter a valid email address.'); return; }
+  const subs = DB.get('subscribers') || [];
+  if (!subs.includes(email)) { subs.push(email); DB.set('subscribers', subs); }
+  document.getElementById('nlSuccess').style.display = 'block';
+  document.getElementById('nlEmail').value = '';
+}
+
+/* ===== SEARCH ===== */
+document.getElementById('heroSearch').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    const q = e.target.value.toLowerCase();
+    if (!q) return;
+    const found = quotes.find(qt => qt.text.toLowerCase().includes(q) || qt.author.toLowerCase().includes(q));
+    if (found) {
+      document.getElementById('quoteText').textContent = found.text;
+      document.getElementById('quoteAuthor').textContent = '— ' + found.author;
+      document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+    } else {
+      alert('No results found. Try searching for a keyword or author name.');
+    }
+  }
+});
+
+/* ===== AUTO REFRESH STATS ===== */
+setInterval(updateStatDisplays, 30000);
+
+/* Fix for responsive feedback section */
+const fbSection = document.getElementById('feedback');
+const fbContainer = fbSection.querySelector('.container');
+function fixFbLayout() {
+  if (window.innerWidth < 768) {
+    fbContainer.style.gridTemplateColumns = '1fr';
+  } else {
+    fbContainer.style.gridTemplateColumns = '1fr 1fr';
+  }
+}
+window.addEventListener('resize', fixFbLayout);
+fixFbLayout();
+</script>
+</body>
+</html>
